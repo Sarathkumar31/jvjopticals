@@ -17,7 +17,7 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  const phoneNumber = "917034131207"; 
+  const phoneNumber = "919745408088"; 
   const [open, setOpen] = useState(false); 
   const [formData, setFormData] = useState({ name: "", place: "", service: "", }); 
   const message = `Hi, I would like to enquire about your services. Name: ${formData.name} Place: ${formData.place} Service: ${formData.service}`; 

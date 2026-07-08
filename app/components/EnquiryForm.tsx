@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { ChangeEvent } from "react";
 
 const EnquiryForm = () => {
-  const phoneNumber = "917034131207"; // 🔁 your number
+  const phoneNumber = "919745408088"; // 🔁 your number
 
   const [formData, setFormData] = useState({
     name: "",

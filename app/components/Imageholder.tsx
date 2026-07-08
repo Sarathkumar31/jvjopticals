@@ -12,7 +12,7 @@ const stats = [
 ];
 
 const Imageholder = () => {
-  const phoneNumber = "917034131207"; 
+  const phoneNumber = "9197454048088"; 
   const [open, setOpen] = useState(false); 
   const [formData, setFormData] = useState({ name: "", place: "", service: "", }); 
   const message = `Hi, I would like to enquire about your services. Name: ${formData.name} Place: ${formData.place} Service: ${formData.service}`; 
