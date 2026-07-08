@@ -1,6 +1,7 @@
 "use client";
-
+import { useState } from "react";
 import Image from "next/image";
+import EnquiryModal from "./EnquiryModal";
 
 const stats = [
   { value: "5000+", label: "Happy Customers" },
@@ -11,6 +12,12 @@ const stats = [
 ];
 
 const Imageholder = () => {
+  const phoneNumber = "917034131207"; 
+  const [open, setOpen] = useState(false); 
+  const [formData, setFormData] = useState({ name: "", place: "", service: "", }); 
+  const message = `Hi, I would like to enquire about your services. Name: ${formData.name} Place: ${formData.place} Service: ${formData.service}`; 
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent( message )}`; 
+  const isFormValid = formData.name && formData.place && formData.service;
   return (
     <section className="relative w-full h-screen flex items-center justify-center text-white">
       
@@ -67,9 +74,18 @@ const Imageholder = () => {
         </div>
 
         {/* Button */}
-        <button className="bg-cyan-500 hover:bg-cyan-600 px-6 py-3 rounded-md text-sm font-medium transition">
+        <button className="bg-cyan-500 hover:bg-cyan-600 px-6 py-3 rounded-md text-sm font-medium transition"
+        onClick={() => setOpen(true)}
+        >
           BOOK EYE TEST
         </button>
+        <EnquiryModal
+         open={open} onClose={() => setOpen(false)} 
+         formData={formData} 
+         setFormData={setFormData}
+          whatsappUrl={whatsappUrl} 
+          isFormValid={isFormValid}
+           />
       </div>
     </section>
   );

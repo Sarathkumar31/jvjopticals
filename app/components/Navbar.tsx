@@ -2,18 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import EnquiryModal from "./EnquiryModal";
 
-const menuItems = [
-  "AI Offerings",
-  "Managed Services",
-  "Consulting",
-  "Outsourcing",
-  "Capabilities",
-];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,8 +17,16 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+  const phoneNumber = "917034131207"; 
+  const [open, setOpen] = useState(false); 
+  const [formData, setFormData] = useState({ name: "", place: "", service: "", }); 
+  const message = `Hi, I would like to enquire about your services. Name: ${formData.name} Place: ${formData.place} Service: ${formData.service}`; 
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent( message )}`; 
+  const isFormValid = formData.name && formData.place && formData.service;
 
   return (
+    
+    <div>
     <header
       className={`fixed w-full z-50 transition-all duration-300 ${
         isScrolled ? "bg-black py-3 shadow-lg" : "bg-black py-5"
@@ -37,44 +39,27 @@ const Navbar = () => {
           JVJ OPTICALS
         </div>
 
-        {/* Desktop Menu */}
-        <nav className="hidden md:flex space-x-8 text-white text-sm">
-          {menuItems.map((item) => (
-            <Link key={item} href="#">
-              {item}
-            </Link>
-          ))}
-        </nav>
 
         {/* Desktop Button */}
-        <button className="hidden md:block border border-white text-white px-5 py-2 text-sm hover:bg-white hover:text-black transition">
+        <button className=" border border-white text-white px-5 py-2 text-sm hover:bg-white hover:text-black transition"
+        onClick={() => setOpen(true)}
+        >
           ENQUIRE
         </button>
 
-        {/* Mobile Hamburger */}
-        <button
-          className="md:hidden text-white text-2xl"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? "✕" : "☰"}
-        </button>
+        
       </div>
 
-      {/* Mobile Full Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-black text-white px-6 pt-4 pb-6">
-          {menuItems.map((item, index) => (
-            <div
-              key={item}
-              className="flex items-center justify-between py-4 border-b border-gray-700"
-            >
-              <span className="text-lg">{item}</span>
-              <span className="text-xl">▾</span>
-            </div>
-          ))}
-        </div>
-      )}
+      
     </header>
+    <EnquiryModal
+         open={open} onClose={() => setOpen(false)} 
+         formData={formData} 
+         setFormData={setFormData}
+          whatsappUrl={whatsappUrl} 
+          isFormValid={isFormValid}
+           />
+    </div>
   );
 };
 
